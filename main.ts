@@ -2,7 +2,10 @@
 // The lesson is not about price. It is about a locked door:
 // coins everyone could see and nobody could reach, because the
 // only person who knew the words was gone. The letter keeps the
-// moment, the cost, and the boring ritual it created.
+// moment (a balance glowing beside the funeral sandwiches), the
+// writer's own guilt for teasing him, and the boring ritual it
+// created: paper words, sealed with a sister, proven by a test
+// wallet she opened herself.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -10,7 +13,7 @@ import { join } from "node:path";
 // The letter this entry exists to deliver (gate: 1-500 characters).
 const LETTER = `Dear future me,
 
-When Uncle Ray died, his coins stayed exactly where he left them: visible on a screen, locked forever, because the only person who knew the words was gone. We could see $18,400 and touch none of it. That week I wrote my recovery words on paper, sealed them with my sister, and watched her open a test wallet so I knew it worked. A fortune nobody can reach is just a number. Keep the door findable, and keep it boring.
+When Uncle Ray died, his coins stayed where he left them: visible, locked forever. We could see $18,400 and touch none of it; at the funeral lunch his phone still showed the balance, glowing beside the sandwiches. I had teased him for keeping the words in his head. That week I put mine on paper, sealed them with my sister, and watched her open a test wallet to prove it worked. If I go first, she will not have to guess. Keep the door findable, and keep it boring.
 
 — Me, at 31`;
 
