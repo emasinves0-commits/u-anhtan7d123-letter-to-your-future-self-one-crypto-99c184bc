@@ -7,7 +7,7 @@
 // created: paper words, sealed with a sister, proven by a test
 // wallet she opened herself.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 // The letter this entry exists to deliver (gate: 1-500 characters).
@@ -21,7 +21,7 @@ const OUTPUT_NAME = "entry.txt";
 const MAX_CHARS = 500;
 
 function pickOutputDir(): string {
-  const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
+  const fromEnv = process.env.MAKEFUN_OUTPUT_DIR || process.env.OUTPUT_DIR;
   return fromEnv && fromEnv.length > 0 ? fromEnv : "/output";
 }
 
@@ -43,6 +43,7 @@ function deliver(): void {
   mkdirSync(dir, { recursive: true });
   const target = join(dir, OUTPUT_NAME);
   writeFileSync(target, LETTER, "utf8");
+  chmodSync(target, 0o644);
   const bytes = Buffer.byteLength(LETTER, "utf8");
   console.log(`wrote ${bytes} bytes (${LETTER.length} chars) to ${target}`);
 }
